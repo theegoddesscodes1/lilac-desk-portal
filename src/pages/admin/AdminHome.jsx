@@ -47,7 +47,7 @@ function upNext(order, messagesByOrder) {
 function Line({ o, total, note, showDue, tags }) {
   return (
     <Link to={`/orders/${o.id}`} className={`line${showDue ? '' : ' line--nodue'}`}>
-      <span className="num">{o.shopify_order_name}</span>
+      <span className="num">{o.shopify_order_number ?? String(o.shopify_order_name).split(' · ')[0]}{String(o.shopify_order_name).includes(' · ') && <small className="copy-of">{String(o.shopify_order_name).split(' · ')[1]}</small>}</span>
       <span className="line-who">{o.customer_name || o.customer_email}<small>{note}</small><TagChips tags={tags} /></span>
       <StageDot stage={o.stage} />
       {showDue && <span className={`small${daysUntil(o.due_at) <= 2 ? ' ox' : ''}`}>{dueText(o).replace('due in ', '')}</span>}

@@ -1672,3 +1672,9 @@ button.ocl-row:hover .ocl-name { color: var(--oxblood); }
   .signin-logo { display: block; width: 112px; height: auto; margin: auto auto 0; padding-top: 32px; }
   .signin-help { margin-top: 14px; padding-top: 0; }
 }
+
+/* Home lists: order number on its own line, "1 of 2" under it */
+.line > .num:first-child { white-space: nowrap; }
+.line { grid-template-columns: 96px minmax(0, 1fr) 112px 70px 58px; }
+.line--nodue { grid-template-columns: 96px minmax(0, 1fr) 112px 58px; }
+@media (max-width: 899px) { .line, .line--nodue { grid-template-columns: minmax(0, 1fr) auto; } }
